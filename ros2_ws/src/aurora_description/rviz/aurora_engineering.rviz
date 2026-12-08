@@ -1,0 +1,259 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 0
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Navigation1
+        - /Sensors1
+      Splitter Ratio: 0.55
+    Tree Height: 640
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: false
+      Cell Size: 1
+      Plane Cell Count: 40
+      Color: 60; 64; 70
+      Alpha: 0.4
+      Reference Frame: map
+      Value: false
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+      Color Scheme: map
+      Alpha: 0.85
+      Draw Behind: true
+      Value: true
+    - Class: rviz_common/Group
+      Name: Navigation
+      Enabled: true
+      Displays:
+        - Class: rviz_default_plugins/Map
+          Name: Global Costmap
+          Enabled: true
+          Topic:
+            Value: /global_costmap/costmap
+            Durability Policy: Transient Local
+            Reliability Policy: Reliable
+          Color Scheme: costmap
+          Alpha: 0.35
+          Draw Behind: false
+          Value: true
+        - Class: rviz_default_plugins/Map
+          Name: Local Costmap
+          Enabled: true
+          Topic:
+            Value: /local_costmap/costmap
+            Durability Policy: Volatile
+            Reliability Policy: Reliable
+          Color Scheme: costmap
+          Alpha: 0.55
+          Value: true
+        - Class: rviz_default_plugins/Path
+          Name: Global Plan
+          Enabled: true
+          Topic:
+            Value: /plan
+          Color: 0; 190; 255
+          Line Style: Billboards
+          Line Width: 0.06
+          Alpha: 1
+          Value: true
+        - Class: rviz_default_plugins/Path
+          Name: Local Plan
+          Enabled: true
+          Topic:
+            Value: /local_plan
+          Color: 255; 200; 0
+          Line Style: Billboards
+          Line Width: 0.04
+          Alpha: 1
+          Value: true
+        - Class: rviz_default_plugins/Path
+          Name: Driven Trail
+          Enabled: true
+          Topic:
+            Value: /aurora/trail
+          Color: 60; 220; 130
+          Line Style: Lines
+          Alpha: 0.9
+          Value: true
+        - Class: rviz_default_plugins/Polygon
+          Name: Footprint
+          Enabled: true
+          Topic:
+            Value: /local_costmap/published_footprint
+          Color: 0; 220; 255
+          Alpha: 1
+          Value: true
+        - Class: nav2_rviz_plugins/ParticleCloud
+          Name: AMCL Particles
+          Enabled: true
+          Topic:
+            Value: /particle_cloud
+            Reliability Policy: Best Effort
+          Color: 255; 255; 255
+          Arrow Length: 0.15
+          Shape: Arrow (Flat)
+          Value: true
+        - Class: rviz_default_plugins/Pose
+          Name: Goal
+          Enabled: true
+          Topic:
+            Value: /goal_pose
+          Color: 255; 80; 200
+          Shape: Arrow
+          Shaft Length: 0.6
+          Head Length: 0.25
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Name: Stations
+          Enabled: true
+          Topic:
+            Value: /aurora/markers
+            Durability Policy: Transient Local
+          Value: true
+    - Class: rviz_common/Group
+      Name: Robot
+      Enabled: true
+      Displays:
+        - Class: rviz_default_plugins/RobotModel
+          Name: AURORA-01
+          Enabled: true
+          Description Topic:
+            Value: /robot_description
+            Durability Policy: Transient Local
+          Visual Enabled: true
+          Collision Enabled: false
+          Alpha: 1
+          Value: true
+        - Class: rviz_default_plugins/TF
+          Name: TF
+          Enabled: true
+          Show Names: false
+          Show Axes: true
+          Show Arrows: false
+          Marker Scale: 0.4
+          Update Interval: 0
+          Frames:
+            All Enabled: false
+            map:
+              Value: true
+            odom:
+              Value: true
+            base_footprint:
+              Value: true
+            lidar_link:
+              Value: true
+            camera_link:
+              Value: true
+          Value: true
+    - Class: rviz_common/Group
+      Name: Sensors
+      Enabled: true
+      Displays:
+        - Class: rviz_default_plugins/LaserScan
+          Name: LiDAR
+          Enabled: true
+          Topic:
+            Value: /scan
+            Reliability Policy: Best Effort
+          Color Transformer: FlatColor
+          Color: 255; 60; 60
+          Style: Points
+          Size (Pixels): 3
+          Decay Time: 0
+          Value: true
+        - Class: rviz_default_plugins/LaserScan
+          Name: ToF front
+          Enabled: true
+          Topic:
+            Value: /aurora/tof/front
+            Reliability Policy: Best Effort
+          Color Transformer: FlatColor
+          Color: 255; 170; 0
+          Style: Spheres
+          Size (m): 0.03
+          Value: true
+        - Class: rviz_default_plugins/LaserScan
+          Name: ToF rear
+          Enabled: true
+          Topic:
+            Value: /aurora/tof/rear
+            Reliability Policy: Best Effort
+          Color Transformer: FlatColor
+          Color: 255; 170; 0
+          Style: Spheres
+          Size (m): 0.03
+          Value: true
+        - Class: rviz_default_plugins/Image
+          Name: Front camera
+          Enabled: true
+          Topic:
+            Value: /aurora/camera/image
+            Reliability Policy: Best Effort
+          Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 22; 25; 30
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+    - Class: rviz_default_plugins/PublishPoint
+      Topic:
+        Value: /clicked_point
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/ThirdPersonFollower
+      Name: Current View
+      Target Frame: base_footprint
+      Distance: 9
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Pitch: 0.75
+      Yaw: 3.6
+      Near Clip Distance: 0.01
+      Value: ThirdPersonFollower (rviz_default_plugins)
+    Saved:
+      - Class: rviz_default_plugins/TopDownOrtho
+        Name: Top-down
+        Scale: 28
+        X: 0
+        Y: 0
+        Target Frame: map
+        Value: TopDownOrtho (rviz_default_plugins)
+Window Geometry:
+  Height: 1000
+  Width: 1600
+  Hide Left Dock: false
+  Hide Right Dock: true

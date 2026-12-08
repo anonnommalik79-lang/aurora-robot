@@ -1,0 +1,10 @@
+# Send the robot to a named station, or to an arbitrary map pose.
+string station                 # e.g. DISPATCH_2; ignored when use_pose is true
+bool use_pose
+float64 x
+float64 y
+float64 yaw
+---
+bool accepted
+string task_id
+string message

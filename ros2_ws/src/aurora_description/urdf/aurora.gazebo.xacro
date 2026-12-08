@@ -1,0 +1,140 @@
+<?xml version="1.0"?>
+<!-- Gazebo Harmonic sensors and systems of AURORA-01. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="aurora_gazebo" params="camera lidar_samples">
+
+    <gazebo>
+      <!-- differential drive: /model/aurora/cmd_vel in, odometry + odom->base_footprint TF out -->
+      <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+        <left_joint>wheel_left_joint</left_joint>
+        <right_joint>wheel_right_joint</right_joint>
+        <wheel_separation>${2 * wheel_y}</wheel_separation>
+        <wheel_radius>${wheel_r}</wheel_radius>
+        <max_linear_acceleration>1.2</max_linear_acceleration>
+        <min_linear_acceleration>-1.5</min_linear_acceleration>
+        <max_angular_acceleration>3.0</max_angular_acceleration>
+        <min_angular_acceleration>-3.0</min_angular_acceleration>
+        <max_linear_velocity>1.0</max_linear_velocity>
+        <max_angular_velocity>2.0</max_angular_velocity>
+        <topic>/model/aurora/cmd_vel</topic>
+        <odom_topic>/model/aurora/odometry</odom_topic>
+        <tf_topic>/model/aurora/tf</tf_topic>
+        <frame_id>odom</frame_id>
+        <child_frame_id>base_footprint</child_frame_id>
+        <odom_publisher_frequency>30</odom_publisher_frequency>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>/model/aurora/joint_states</topic>
+        <joint_name>wheel_left_joint</joint_name>
+        <joint_name>wheel_right_joint</joint_name>
+      </plugin>
+    </gazebo>
+
+    <gazebo reference="lidar_link">
+      <sensor name="lidar" type="gpu_lidar">
+        <gz_frame_id>lidar_link</gz_frame_id>
+        <topic>/aurora/lidar/scan</topic>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>${lidar_samples}</samples>
+              <resolution>1</resolution>
+              <min_angle>${-pi}</min_angle>
+              <max_angle>${pi - 2 * pi / lidar_samples}</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.008</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </gazebo>
+
+    <xacro:macro name="tof" params="name">
+      <gazebo reference="tof_${name}_link">
+        <sensor name="tof_${name}" type="gpu_lidar">
+          <gz_frame_id>tof_${name}_link</gz_frame_id>
+          <topic>/aurora/tof/${name}</topic>
+          <update_rate>15</update_rate>
+          <always_on>true</always_on>
+          <visualize>false</visualize>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>16</samples>
+                <resolution>1</resolution>
+                <min_angle>-0.38</min_angle>
+                <max_angle>0.38</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.03</min>
+              <max>2.0</max>
+              <resolution>0.005</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0.0</mean>
+              <stddev>0.005</stddev>
+            </noise>
+          </lidar>
+        </sensor>
+      </gazebo>
+    </xacro:macro>
+    <xacro:tof name="front"/>
+    <xacro:tof name="rear"/>
+
+    <gazebo reference="imu_link">
+      <sensor name="imu" type="imu">
+        <gz_frame_id>imu_link</gz_frame_id>
+        <topic>/aurora/imu</topic>
+        <update_rate>50</update_rate>
+        <always_on>true</always_on>
+      </sensor>
+    </gazebo>
+
+    <xacro:if value="${camera}">
+      <gazebo reference="camera_link">
+        <sensor name="front_camera" type="camera">
+          <gz_frame_id>camera_optical_frame</gz_frame_id>
+          <topic>/aurora/camera/image</topic>
+          <camera_info_topic>/aurora/camera/camera_info</camera_info_topic>
+          <update_rate>12</update_rate>
+          <always_on>true</always_on>
+          <camera>
+            <horizontal_fov>1.25</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>360</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.05</near>
+              <far>40</far>
+            </clip>
+          </camera>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+</robot>

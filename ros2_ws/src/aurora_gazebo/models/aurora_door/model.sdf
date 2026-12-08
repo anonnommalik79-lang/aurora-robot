@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<sdf version="1.9"><model name="aurora_door_mesh"><static>true</static><link name="l">
+  <visual name="v"><geometry><mesh><uri>model://aurora_door/meshes/leaf.obj</uri></mesh></geometry></visual>
+</link></model></sdf>

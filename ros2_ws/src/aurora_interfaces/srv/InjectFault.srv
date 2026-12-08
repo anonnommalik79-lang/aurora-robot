@@ -1,0 +1,10 @@
+# Simulation-only fault injection used by the demo scenarios.
+#   lidar_dropout  - the lidar driver process stops publishing
+#   obstacle       - a pallet cart appears on the planned path
+#   battery_drain  - multiplies the energy consumption
+string fault
+bool active
+float32 value
+---
+bool success
+string message

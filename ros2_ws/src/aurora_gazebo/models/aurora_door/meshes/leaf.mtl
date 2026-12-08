@@ -1,0 +1,34 @@
+newmtl steel_light
+Ka 0.360 0.378 0.402
+Kd 0.600 0.630 0.670
+Ks 0.380 0.380 0.380
+Ke 0.000 0.000 0.000
+Ns 136.0
+Pr 0.320
+Pm 0.850
+d 1.0
+illum 2
+
+newmtl glass_dark
+Ka 0.030 0.048 0.066
+Kd 0.050 0.080 0.110
+Ks 0.400 0.400 0.400
+Ke 0.000 0.000 0.000
+Ns 184.0
+Pr 0.080
+Pm 0.900
+d 1.0
+illum 2
+
+newmtl hazard
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.080 0.080 0.080
+Ke 0.000 0.000 0.000
+Ns 90.0
+Pr 0.550
+Pm 0.100
+d 1.0
+illum 2
+map_Kd textures/hazard.png
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROJECT AURORA · 3D preview</title>
+  <link rel="icon" href="../ros2_ws/src/aurora_dashboard/web/img/favicon.svg">
+  <link rel="stylesheet" href="css/preview.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="loading"><div class="logo">AURORA</div><div class="bar"><i id="load-bar"></i></div><div id="load-text">loading assets…</div></div>
+
+  <div class="ribbon">INTERACTIVE PREVIEW · браузерная демонстрация, не заменяет ROS 2 / Gazebo · browser demo, not the ROS 2 simulation</div>
+
+  <div class="hud tl">
+    <div class="brand"><b>PROJECT</b> AURORA <span>AURORA-01 · smart warehouse</span></div>
+    <div class="mode" id="mode">IDLE</div>
+    <div class="msg" id="msg"></div>
+    <div class="stats">
+      <div><span>BATTERY</span><b id="s-batt">100%</b></div>
+      <div><span>SPEED</span><b id="s-speed">0.00</b><em>m/s</em></div>
+      <div><span>SAFETY</span><b id="s-safety">OK</b></div>
+      <div><span>DELIVERED</span><b id="s-done">0</b></div>
+    </div>
+    <div class="progress"><i id="s-prog"></i></div>
+  </div>
+
+  <div class="hud tr">
+    <div class="cams" id="cams">
+      <button data-cam="cinematic" class="on">1 · CINEMATIC</button>
+      <button data-cam="chase">2 · THIRD PERSON</button>
+      <button data-cam="fpv">3 · ROBOT CAMERA</button>
+      <button data-cam="top">4 · TOP VIEW</button>
+      <button data-cam="free">5 · FREE ORBIT</button>
+    </div>
+    <div class="quality"><button id="q-ultra" class="on">ULTRA</button><button id="q-light">LIGHT</button></div>
+    <div class="layers"><label><input type="checkbox" id="ly-scan" checked> lidar</label><label><input type="checkbox" id="ly-path" checked> route</label><label><input type="checkbox" id="ly-trail" checked> trail</label></div>
+  </div>
+
+  <div class="hud bl">
+    <div class="title">DELIVERY ORDERS</div>
+    <div class="stations" id="stations"></div>
+    <div class="row">
+      <button id="tour" class="accent">▶ GUIDED TOUR</button>
+      <button id="b-home">⌂ HOME</button>
+      <button id="b-estop" class="red">E-STOP</button>
+    </div>
+    <div class="title" style="margin-top:10px">SCENARIOS</div>
+    <div class="row scen">
+      <button data-s="obstacle">B · obstacle</button>
+      <button data-s="battery">C · low battery</button>
+      <button data-s="lidar">E · lidar fault</button>
+      <button data-s="unreach">F · unreachable</button>
+    </div>
+  </div>
+
+  <div class="hud br" id="log"></div>
+  <div class="caption" id="caption"></div>
+
+  <script type="module" src="js/preview.js?v=101"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# engage=true latches the emergency stop; engage=false requests a reset.
+bool engage
+string source
+string reason
+---
+bool success
+bool latched
+string message

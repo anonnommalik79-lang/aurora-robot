@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURORA CONTROL</title>
+  <link rel="icon" href="img/icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M8 44a24 24 0 0 1 48 0" fill="none" stroke="#19b6ff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M16 44a16 16 0 0 1 32 0" fill="none" stroke="#0a86c4" stroke-width="5" stroke-linecap="round"/>
+        <path d="M24 44a8 8 0 0 1 16 0" fill="none" stroke="#8b7bff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="32" cy="50" r="3.5" fill="#eef2f6"/>
+      </svg>
+      <div>
+        <h1>AURORA <b>CONTROL</b></h1>
+        <small data-i18n="subtitle"></small>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip" id="chip-link"><i></i><b id="link-text">…</b></span>
+      <span class="chip"><span data-i18n="sim_time"></span> <b class="num" id="sim-time">--:--</b></span>
+      <span class="chip opt">RTF <b class="num" id="rtf">--</b></span>
+      <span class="chip opt">PROFILE <b id="profile">--</b></span>
+      <span class="chip opt">ROS 2 Jazzy · Gazebo Harmonic · Nav2</span>
+    </div>
+    <div class="langs" id="langs"></div>
+    <div class="clock" id="clock">--:--:--</div>
+    <button class="estop" id="estop"><span class="knob"></span><span id="estop-text" data-i18n="estop"></span></button>
+  </header>
+  <div class="banner" data-i18n="demo_banner"></div>
+
+  <main>
+    <!-- ======================================================== left -->
+    <section class="col">
+      <div class="panel">
+        <h2><span data-i18n="robot"></span><span class="tag">AURORA-01 · SN 0001</span></h2>
+        <div class="mode" id="mode" data-tone="ok">
+          <div><div class="name" id="mode-name">—</div><div class="msg" id="mode-msg"></div></div>
+          <span class="dot"></span>
+        </div>
+        <div class="gauges">
+          <div class="gauge"><canvas id="g-battery" width="184" height="140"></canvas><div class="lbl" data-i18n="battery"></div></div>
+          <div class="gauge"><canvas id="g-speed" width="184" height="140"></canvas><div class="lbl" data-i18n="speed"></div></div>
+          <div class="gauge"><canvas id="g-safety" width="184" height="140"></canvas><div class="lbl" data-i18n="safety"></div></div>
+        </div>
+        <dl class="kv">
+          <dt data-i18n="safety"></dt><dd id="kv-safety">—</dd>
+          <dt data-i18n="position"></dt><dd id="kv-pose">—</dd>
+          <dt data-i18n="localization"></dt><dd id="kv-loc">—</dd>
+          <dt data-i18n="obstacle"></dt><dd id="kv-obst">—</dd>
+          <dt data-i18n="voltage"></dt><dd id="kv-volt">—</dd>
+          <dt data-i18n="power"></dt><dd id="kv-power">—</dd>
+          <dt data-i18n="odometer"></dt><dd id="kv-odo">—</dd>
+        </dl>
+      </div>
+
+      <div class="panel">
+        <h2><span data-i18n="mission"></span><span class="tag" id="task-source"></span></h2>
+        <div class="task-head"><span class="id" id="task-id">—</span><span id="task-target" class="num"></span></div>
+        <div class="stepper" id="stepper"></div>
+        <div class="bar"><i id="progress"></i></div>
+        <dl class="kv" style="margin-top:8px">
+          <dt data-i18n="progress"></dt><dd id="kv-progress">—</dd>
+          <dt data-i18n="remaining"></dt><dd id="kv-remaining">—</dd>
+          <dt data-i18n="eta"></dt><dd id="kv-eta">—</dd>
+        </dl>
+        <div class="counters">
+          <div class="counter ok"><b id="c-done" class="num">0</b><span data-i18n="completed"></span></div>
+          <div class="counter bad"><b id="c-failed" class="num">0</b><span data-i18n="failed"></span></div>
+          <div class="counter q"><b id="c-queue" class="num">0</b><span data-i18n="queue"></span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span data-i18n="control"></span></h2>
+        <div class="seg" id="seg">
+          <button data-mode="single" class="on" data-i18n="single"></button>
+          <button data-mode="route" data-i18n="route"></button>
+        </div>
+        <div class="stations" id="stations"></div>
+        <div class="route" id="route" hidden></div>
+        <label class="check" id="home-wrap" hidden><input type="checkbox" id="return-home" checked> <span data-i18n="return_home"></span></label>
+        <button class="btn primary" id="launch" style="margin-top:10px" data-i18n="go"></button>
+        <div class="btns four">
+          <button class="btn" id="b-pause" data-i18n="pause"></button>
+          <button class="btn" id="b-resume" data-i18n="resume"></button>
+          <button class="btn warn" id="b-home" data-i18n="home"></button>
+          <button class="btn danger" id="b-cancel" data-i18n="cancel"></button>
+        </div>
+      </div>
+
+      <div class="panel simtools">
+        <h2><span data-i18n="sim_tools"></span></h2>
+        <div class="note" data-i18n="sim_note"></div>
+        <div class="btns">
+          <button class="btn" data-fault="obstacle" data-on="1" data-i18n="f_obstacle"></button>
+          <button class="btn" data-fault="obstacle" data-on="0" data-i18n="f_obstacle_off"></button>
+          <button class="btn" data-fault="lidar_dropout" data-on="1" data-i18n="f_lidar"></button>
+          <button class="btn" data-fault="forklift" data-toggle="1" data-i18n="f_forklift"></button>
+          <button class="btn" data-fault="battery_drain" data-on="1" data-value="60" data-i18n="f_drain"></button>
+          <button class="btn" data-fault="battery_drain" data-on="0" data-i18n="f_drain_off"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== map -->
+    <section class="panel mapwrap" id="mapwrap">
+      <canvas id="map"></canvas>
+      <div class="map-title" data-i18n="map"></div>
+      <div class="toolbar" id="toolbar">
+        <button class="tb on" data-layer="zones" data-i18n="l_zones"></button>
+        <button class="tb on" data-layer="scan" data-i18n="l_scan"></button>
+        <button class="tb on" data-layer="plan" data-i18n="l_plan"></button>
+        <button class="tb on" data-layer="trail" data-i18n="l_trail"></button>
+        <button class="tb on" data-layer="obstacles" data-i18n="l_obst"></button>
+        <button class="tb" data-act="follow" data-i18n="follow"></button>
+        <button class="tb" data-act="fit" data-i18n="fit"></button>
+        <button class="tb" data-act="zin">＋</button>
+        <button class="tb" data-act="zout">－</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:#19b6ff"></i><span data-i18n="l_plan"></span></span>
+        <span><i style="background:#2fd27c"></i><span data-i18n="l_trail"></span></span>
+        <span><i style="background:#ff4d4f;height:6px;width:6px;border-radius:50%"></i><span data-i18n="l_scan"></span></span>
+        <span><i style="background:#ffb020;height:8px;width:8px"></i><span data-i18n="l_obst"></span></span>
+      </div>
+      <div class="hud" id="hud"></div>
+    </section>
+
+    <!-- ======================================================== right -->
+    <section class="col">
+      <div class="panel">
+        <h2><span data-i18n="telemetry"></span><span class="tag" id="tele-rate"></span></h2>
+        <div class="chart-label"><b data-i18n="chart_speed"></b>
+          <span><i style="background:#19b6ff"></i><span data-i18n="measured"></span><i style="background:#8b7bff"></i><span data-i18n="commanded"></span><i style="background:#ffb020"></i><span data-i18n="limit"></span></span></div>
+        <canvas class="chart" id="c-speed"></canvas>
+        <div class="chart-label" style="margin-top:8px"><b data-i18n="chart_energy"></b>
+          <span><i style="background:#ff7a45"></i>W<i style="background:#2fd27c"></i>%</span></div>
+        <canvas class="chart" id="c-energy"></canvas>
+      </div>
+
+      <div class="panel" id="camera-panel">
+        <h2><span data-i18n="camera"></span><span class="tag">640×360 · /aurora/camera/image</span></h2>
+        <div class="camera"><img id="camera" alt=""><div class="off" id="camera-off" data-i18n="camera_off"></div>
+          <div class="rec" id="camera-rec" hidden><i></i>LIVE</div></div>
+      </div>
+
+      <div class="panel">
+        <h2><span data-i18n="nodes"></span><span class="tag" id="host"></span></h2>
+        <div class="nodes" id="nodes"></div>
+        <div class="topics" id="topics"></div>
+      </div>
+
+      <div class="panel">
+        <h2><span data-i18n="events"></span><span class="tag" id="ev-count"></span></h2>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+  </main>
+  <div class="toasts" id="toasts"></div>
+  <script type="module" src="js/app.js?v=101"></script>
+</body>
+</html>

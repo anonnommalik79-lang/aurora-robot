@@ -1,0 +1,82 @@
+newmtl rack_upright
+Ka 0.036 0.144 0.348
+Kd 0.060 0.240 0.580
+Ks 0.180 0.180 0.180
+Ke 0.000 0.000 0.000
+Ns 116.0
+Pr 0.420
+Pm 0.350
+d 1.0
+illum 2
+
+newmtl rack_beam
+Ka 0.576 0.252 0.024
+Kd 0.960 0.420 0.040
+Ks 0.160 0.160 0.160
+Ke 0.000 0.000 0.000
+Ns 110.0
+Pr 0.450
+Pm 0.300
+d 1.0
+illum 2
+
+newmtl pallet_wood
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 20.0
+Pr 0.900
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/pallet_wood.png
+
+newmtl cardboard_b
+Ka 0.558 0.540 0.516
+Kd 0.930 0.900 0.860
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 30.0
+Pr 0.850
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/cardboard_b.png
+
+newmtl cardboard_c
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 30.0
+Pr 0.850
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/cardboard_c.png
+
+newmtl hazard
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.080 0.080 0.080
+Ke 0.000 0.000 0.000
+Ns 90.0
+Pr 0.550
+Pm 0.100
+d 1.0
+illum 2
+map_Kd textures/hazard.png
+
+newmtl cardboard_a
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 30.0
+Pr 0.850
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/cardboard_a.png
+

@@ -1,0 +1,37 @@
+# colcon
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+build/
+install/
+log/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# recordings and scratch
+media/raw/
+media/frames/
+*.bag
+*.db3
+*.mcap
+
+# editors / os
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# packaging output
+dist/
+tools/worldgen/_cache/
+
+# large renders (not for git)
+media/raw/
+media/video/AURORA_demo.mp4
+media/video/AURORA_demo_final.mp4
+tools/setup_wsl.sh

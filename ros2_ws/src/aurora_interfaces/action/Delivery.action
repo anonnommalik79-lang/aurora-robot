@@ -1,0 +1,23 @@
+# Goal
+string task_id                 # optional, generated when empty
+string[] stops                 # stations, visited in order
+bool return_home
+uint8 priority
+---
+# Result
+bool success
+uint8 completed_stops
+float32 distance_travelled
+float32 duration
+string error_code              # empty on success, e.g. UNREACHABLE, ESTOP, CANCELED
+string message
+---
+# Feedback
+string state                   # QUEUED / NAVIGATING / AT_STOP / PAUSED / WAITING_FOR_CHARGE
+uint8 stop_index
+uint8 total_stops
+string current_stop
+float32 distance_remaining
+float32 progress
+float32 eta
+uint8 recoveries

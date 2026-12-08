@@ -1,0 +1,58 @@
+newmtl steel_dark
+Ka 0.108 0.120 0.138
+Kd 0.180 0.200 0.230
+Ks 0.340 0.340 0.340
+Ke 0.000 0.000 0.000
+Ns 124.0
+Pr 0.380
+Pm 0.750
+d 1.0
+illum 2
+
+newmtl rubber
+Ka 0.030 0.030 0.033
+Kd 0.050 0.050 0.055
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 20.0
+Pr 0.900
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl cardboard_b
+Ka 0.558 0.540 0.516
+Kd 0.930 0.900 0.860
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 30.0
+Pr 0.850
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/cardboard_b.png
+
+newmtl cardboard_a
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 30.0
+Pr 0.850
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/cardboard_a.png
+
+newmtl hazard
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.080 0.080 0.080
+Ke 0.000 0.000 0.000
+Ns 90.0
+Pr 0.550
+Pm 0.100
+d 1.0
+illum 2
+map_Kd textures/hazard.png
+

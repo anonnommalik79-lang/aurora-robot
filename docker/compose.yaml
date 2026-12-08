@@ -1,0 +1,16 @@
+services:
+  aurora:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: aurora:jazzy
+    network_mode: host
+    ipc: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    devices:
+      - /dev/dri:/dev/dri
+    command: ros2 launch aurora_bringup aurora.launch.py profile:=${AURORA_PROFILE:-ultra}

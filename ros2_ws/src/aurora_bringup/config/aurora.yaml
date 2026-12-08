@@ -1,0 +1,105 @@
+# AURORA-01 robot software configuration (all nodes read this file).
+
+mission_manager:
+  ros__parameters:
+    use_sim_time: true
+    home_station: HOME_DOCK
+    dock_tolerance: 0.35          # m, "at the dock" radius
+    dwell_time: 3.0               # s, loading / unloading time at a stop
+    max_leg_retries: 1            # Nav2 failures retried once before the task fails
+    auto_resume_after_fault: false
+    require_safety_monitor: true  # no motion without a live safety monitor
+    precheck_paths: true          # ask the planner first -> instant UNREACHABLE
+    battery:
+      low: 20.0                   # %  abort work and go charge
+      critical: 8.0
+      resume: 80.0                # %  leave the charger again
+      min_to_start: 30.0          # %  needed to start a new task
+
+safety_monitor:
+  ros__parameters:
+    use_sim_time: true
+    footprint:
+      front: 0.39
+      rear: 0.39
+      half_width: 0.29
+    fields:
+      stop_distance: 0.28         # m from the bumper: protective stop
+      release_distance: 0.40      # hysteresis
+      slow_distance: 1.20         # m: warning field, speed scaled down
+      min_scale: 0.25
+    limits:
+      max_linear: 0.7
+      max_angular: 1.2
+    mounts:                       # sensor poses in base_link [x, y, yaw]
+      lidar: [0.27, 0.0, 0.0]
+      tof_front: [0.392, 0.0, 0.0]
+      tof_rear: [-0.392, 0.0, 3.14159]
+    timeouts:                     # s without data -> SENSOR_FAULT
+      lidar: 0.6
+      tof: 0.6
+      odom: 0.5
+    startup_grace: 20.0
+    reset_max_speed: 0.02
+    cmd_timeout: 0.5
+
+battery_manager:
+  ros__parameters:
+    use_sim_time: true
+    capacity_ah: 40.0             # 13S Li-ion, 48 V nominal, ~1.9 kWh
+    cells_series: 13
+    internal_resistance: 0.06
+    base_power: 46.0              # W computer + sensors + LEDs
+    rolling_power: 78.0           # W per m/s
+    accel_power: 55.0
+    turn_power: 22.0
+    charge_current: 32.0          # A
+    taper_soc: 0.85
+    energy_scale: 40.0            # demo time compression: 1 sim minute = 40 min of operation
+    drain_multiplier: 1.0
+    initial_percent: 100.0
+    pad_radius: 0.30
+    publish_rate: 2.0
+
+telemetry_manager:
+  ros__parameters:
+    use_sim_time: true
+    rate: 10.0
+    trail_spacing: 0.15
+    trail_max_points: 3000
+
+diagnostics_manager:
+  ros__parameters:
+    use_sim_time: true
+
+dashboard_bridge:
+  ros__parameters:
+    use_sim_time: true
+    port: 8080
+    host: "0.0.0.0"
+
+world_controller:
+  ros__parameters:
+    use_sim_time: true
+    world_name: warehouse
+    lidar_bridge_node: lidar_bridge
+    doors:
+      names: ["door_d1", "door_d2"]
+      door_d1:
+        position: [7.5, 1.0]
+      door_d2:
+        position: [7.5, -7.8]
+      open_position: 0.98
+      robot_trigger_radius: 5.0
+      forklift_trigger_radius: 3.2
+      hold_time: 3.0
+    forklift:
+      enabled: true
+      start: [9.6, -8.6, 1.5708]
+      route: [9.6, -8.6, 9.6, 5.0]
+      speed: 0.6
+      dwell: 6.0
+      yield_distance: 3.0
+    obstacle:
+      park: [22.0, 12.0]
+      distance_ahead: 2.4

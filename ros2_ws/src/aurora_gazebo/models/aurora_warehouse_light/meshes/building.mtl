@@ -1,0 +1,341 @@
+newmtl wall_inner
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.140 0.140 0.140
+Ke 0.000 0.000 0.000
+Ns 90.0
+Pr 0.550
+Pm 0.250
+d 1.0
+illum 2
+map_Kd textures/wall_corrugated.png
+
+newmtl wall_outer
+Ka 0.450 0.492 0.540
+Kd 0.750 0.820 0.900
+Ks 0.180 0.180 0.180
+Ke 0.000 0.000 0.000
+Ns 100.0
+Pr 0.500
+Pm 0.350
+d 1.0
+illum 2
+map_Kd textures/wall_outer.png
+
+newmtl wall_dado
+Ka 0.090 0.102 0.120
+Kd 0.150 0.170 0.200
+Ks 0.080 0.080 0.080
+Ke 0.000 0.000 0.000
+Ns 80.0
+Pr 0.600
+Pm 0.100
+d 1.0
+illum 2
+
+newmtl guard_yellow
+Ka 0.588 0.444 0.024
+Kd 0.980 0.740 0.040
+Ks 0.120 0.120 0.120
+Ke 0.000 0.000 0.000
+Ns 100.0
+Pr 0.500
+Pm 0.200
+d 1.0
+illum 2
+
+newmtl steel_dark
+Ka 0.108 0.120 0.138
+Kd 0.180 0.200 0.230
+Ks 0.340 0.340 0.340
+Ke 0.000 0.000 0.000
+Ns 124.0
+Pr 0.380
+Pm 0.750
+d 1.0
+illum 2
+
+newmtl partition
+Ka 0.528 0.540 0.552
+Kd 0.880 0.900 0.920
+Ks 0.060 0.060 0.060
+Ke 0.000 0.000 0.000
+Ns 80.0
+Pr 0.600
+Pm 0.050
+d 1.0
+illum 2
+
+newmtl hazard
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.080 0.080 0.080
+Ke 0.000 0.000 0.000
+Ns 90.0
+Pr 0.550
+Pm 0.100
+d 1.0
+illum 2
+map_Kd textures/hazard.png
+
+newmtl led_amber
+Ka 0.600 0.360 0.060
+Kd 1.000 0.600 0.100
+Ks 0.040 0.040 0.040
+Ke 1.000 0.550 0.050
+Ns 140.0
+Pr 0.300
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl roller_shutter
+Ka 0.510 0.522 0.540
+Kd 0.850 0.870 0.900
+Ks 0.240 0.240 0.240
+Ke 0.000 0.000 0.000
+Ns 110.0
+Pr 0.450
+Pm 0.500
+d 1.0
+illum 2
+map_Kd textures/shutter.png
+
+newmtl steel_light
+Ka 0.360 0.378 0.402
+Kd 0.600 0.630 0.670
+Ks 0.380 0.380 0.380
+Ke 0.000 0.000 0.000
+Ns 136.0
+Pr 0.320
+Pm 0.850
+d 1.0
+illum 2
+
+newmtl led_white
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 1.000 0.970 0.900
+Ns 140.0
+Pr 0.300
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl sign_charge
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_charge.png
+
+newmtl sign_inbound
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_inbound.png
+
+newmtl sign_qc
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_qc.png
+
+newmtl sign_aisle1_w
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_aisle1.png
+
+newmtl sign_aisle1_e
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_aisle1.png
+
+newmtl sign_aisle2_w
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_aisle2.png
+
+newmtl sign_aisle2_e
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_aisle2.png
+
+newmtl sign_aisle3_w
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_aisle3.png
+
+newmtl sign_aisle3_e
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_aisle3.png
+
+newmtl sign_door_d1_w
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_door_d1.png
+
+newmtl sign_door_d2_w
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_door_d2.png
+
+newmtl sign_dock1
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_dock1.png
+
+newmtl sign_dock2
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_dock2.png
+
+newmtl sign_dock3
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_dock3.png
+
+newmtl sign_hazmat
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_hazmat.png
+
+newmtl sign_safety
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.120 0.120 0.120
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/sign_safety.png
+
+newmtl sign_brand
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.250 0.250 0.250
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/brand_wall.png
+
+newmtl sign_brand_s
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.250 0.250 0.250
+Ns 100.0
+Pr 0.500
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/brand_wall.png
+

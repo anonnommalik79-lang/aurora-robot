@@ -1,0 +1,168 @@
+newmtl aurora_chassis
+Ka 0.066 0.072 0.084
+Kd 0.110 0.120 0.140
+Ks 0.220 0.220 0.220
+Ke 0.000 0.000 0.000
+Ns 124.0
+Pr 0.380
+Pm 0.450
+d 1.0
+illum 2
+
+newmtl aurora_shell
+Ka 0.552 0.558 0.570
+Kd 0.920 0.930 0.950
+Ks 0.100 0.100 0.100
+Ke 0.000 0.000 0.000
+Ns 136.0
+Pr 0.320
+Pm 0.150
+d 1.0
+illum 2
+
+newmtl aurora_status_led
+Ka 0.180 0.540 0.600
+Kd 0.300 0.900 1.000
+Ks 0.040 0.040 0.040
+Ke 0.000 0.800 1.000
+Ns 160.0
+Pr 0.200
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl aurora_rubber
+Ka 0.024 0.024 0.027
+Kd 0.040 0.040 0.045
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 30.0
+Pr 0.850
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl aurora_trim
+Ka 0.120 0.132 0.150
+Kd 0.200 0.220 0.250
+Ks 0.280 0.280 0.280
+Ke 0.000 0.000 0.000
+Ns 140.0
+Pr 0.300
+Pm 0.600
+d 1.0
+illum 2
+
+newmtl aurora_deck
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 40.0
+Pr 0.800
+Pm 0.000
+d 1.0
+illum 2
+map_Kd textures/deck_mat.png
+
+newmtl aurora_glass
+Ka 0.018 0.030 0.042
+Kd 0.030 0.050 0.070
+Ks 0.400 0.400 0.400
+Ke 0.000 0.000 0.000
+Ns 190.0
+Pr 0.050
+Pm 0.900
+d 1.0
+illum 2
+
+newmtl aurora_label_front
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.120 0.120 0.120
+Ke 0.000 0.000 0.000
+Ns 130.0
+Pr 0.350
+Pm 0.200
+d 1.0
+illum 2
+map_Kd textures/aurora_front.png
+
+newmtl aurora_headlight
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ke 1.000 0.980 0.920
+Ns 160.0
+Pr 0.200
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl aurora_taillight
+Ka 0.600 0.060 0.048
+Kd 1.000 0.100 0.080
+Ks 0.040 0.040 0.040
+Ke 1.000 0.050 0.030
+Ns 160.0
+Pr 0.200
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl aurora_battery_on
+Ka 0.180 0.600 0.300
+Kd 0.300 1.000 0.500
+Ks 0.040 0.040 0.040
+Ke 0.100 0.950 0.400
+Ns 160.0
+Pr 0.200
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl aurora_battery_off
+Ka 0.048 0.090 0.060
+Kd 0.080 0.150 0.100
+Ks 0.040 0.040 0.040
+Ke 0.000 0.000 0.000
+Ns 120.0
+Pr 0.400
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl aurora_label
+Ka 0.600 0.600 0.600
+Kd 1.000 1.000 1.000
+Ks 0.120 0.120 0.120
+Ke 0.000 0.000 0.000
+Ns 130.0
+Pr 0.350
+Pm 0.200
+d 1.0
+illum 2
+map_Kd textures/aurora01_label.png
+
+newmtl aurora_estop_base
+Ka 0.588 0.468 0.030
+Kd 0.980 0.780 0.050
+Ks 0.080 0.080 0.080
+Ke 0.000 0.000 0.000
+Ns 110.0
+Pr 0.450
+Pm 0.100
+d 1.0
+illum 2
+
+newmtl aurora_estop
+Ka 0.510 0.036 0.030
+Kd 0.850 0.060 0.050
+Ks 0.080 0.080 0.080
+Ke 0.000 0.000 0.000
+Ns 130.0
+Pr 0.350
+Pm 0.100
+d 1.0
+illum 2
+
